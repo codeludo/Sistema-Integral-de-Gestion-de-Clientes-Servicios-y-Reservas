@@ -1,7 +1,7 @@
 from exceptions.errors import ParameterMissingError, InvalidDataError
 import re
 
-def validate_field(value, field: str) -> str:
+def validate_text(value, field: str) -> str:
     if value is None or value == "":
         raise ParameterMissingError(f"{field} value is missing")
     if not isinstance(value, str):

@@ -2,7 +2,13 @@
 
 ## Estructure
 
-- `exceptions/`
-- `utils/`
-- `models/`
-- `services/`
+```markdown
+SoftwareJF
+├── models/
+│   ├── BaseEntity (ABC)
+│   └── Customer   
+├── exceptions/
+│   └── error    
+├── test/
+└── main.py
+```

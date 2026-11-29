@@ -3,10 +3,13 @@ import pytest
 from exceptions.errors import InvalidDataError, ParameterMissingError, InconsistentCalculationError
 from services.room_service import RoomService
 from services.service import Service
+from services.equipment_service import EquipmentService
+from services.advisory_service import AdvisoryService
+
+
 
 # Service
 
-# Service(...) directo → TypeError
 def test_service():
     with pytest.raises(TypeError):
         Service("1", "test", 2.5, 0.1, False) 
@@ -81,3 +84,38 @@ def test_service_room_cost_discount_invalid():
     with pytest.raises(InvalidDataError):
         service = RoomService("000", "test", 10, 1.7, True, 200, "test")
         service.calculate_cost(2, tax=0.5, discount=service.discount)
+
+# Equipment Service
+
+def test_equipment_service():
+    service = EquipmentService("1", "test equipment", 2.5, 0.1)
+    assert service.id == "1"
+    assert service.reference == "test equipment"
+    assert service.hourly_rate == 2.5
+    assert service.discount == 0.1
+
+def test_equipment_service_invalid_params():
+    with pytest.raises(InvalidDataError):
+        EquipmentService("1", "test equipment", -2.5, 0.1)
+    with pytest.raises(InvalidDataError):
+        EquipmentService("1", "test equipment", 2.5, 1.5)
+    with pytest.raises(ParameterMissingError):
+        EquipmentService("1", "test equipment", 2.5, None)
+
+def test_equipment_service_calculate_cost():
+    service = EquipmentService("1", "test equipment", 2.5, 0.1)
+    assert service.calculate_cost(2, tax=0.05, discount=service.discount) == pytest.approx(4.725)
+
+def test_equipment_service_calculate_cost_invalid_hours():
+    service = EquipmentService("1", "test equipment", 2.5, 0.1)
+    with pytest.raises(InconsistentCalculationError):
+        service.calculate_cost(-1, tax=0.05, discount=service.discount)
+    with pytest.raises(InvalidDataError):
+        service.calculate_cost("2", tax=0.05, discount=service.discount)
+    with pytest.raises(InconsistentCalculationError):
+        service.calculate_cost(0, tax=0.05, discount=service.discount)
+
+def test_equipment_service_calculate_cost_invalid_tax():
+    service = EquipmentService("1", "test equipment", 2.5, 0.1)
+    with pytest.raises(InconsistentCalculationError):
+        service.calculate_cost(2, tax=1.5, discount=service.discount)

@@ -1,5 +1,5 @@
 import re
-from utils.validators import validate_field
+from utils.validators import validate_text
 from models.base_entity import BaseEntity
 from exceptions.errors import InvalidDataError
 from utils.logger import Logger
@@ -30,19 +30,19 @@ class Customer(BaseEntity):
 
     @name.setter
     def name(self, value: str):
-        value = validate_field(value, "name")
+        value = validate_text(value, "name")
         if not len(value) >= 3:
             raise InvalidDataError(f"Name must be at least 3 characters long: {value!r}")
         self.__name = value
 
     @email.setter
     def email(self, value: str):
-        value = validate_field(value, "email")
+        value = validate_text(value, "email")
         self.__email = value
 
     @phone.setter
     def phone(self, value: str):
-        value = validate_field(value, "phone")
+        value = validate_text(value, "phone")
         self.__phone = value
 
     def describe(self) -> str:
